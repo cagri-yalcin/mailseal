@@ -1,0 +1,84 @@
+@font-face { font-family: "Zilla Slab"; src: url("fonts/zilla-slab-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url("fonts/zilla-slab-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url("fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --desk: #d9e2ee;
+  --paper: #ffffff;
+  --ink: #1d2a57;
+  --soft: #51608a;
+  --red: #b3202a;
+  --amber: #8a5200;
+  --green: #17654a;
+  --rule: #b4c2d8;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-x: clip; }
+body { margin: 0 auto; max-width: 860px; padding: 26px 26px 60px; background: var(--desk); color: var(--ink); font: 19px/1.45 "Zilla Slab", Rockwell, Georgia, serif; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+.brand { font-weight: 700; font-size: 21px; }
+h1 { margin: 38px 0 26px; max-width: 16ch; font-size: clamp(36px, 7vw, 62px); line-height: 1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 0 0 12px; font-size: clamp(25px, 4vw, 32px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+h3 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700; }
+
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+.field { display: flex; max-width: 620px; }
+.field.small { max-width: 440px; }
+input { flex: 1; min-width: 0; padding: 13px 15px; border: 2px solid var(--ink); border-right: 0; border-radius: 0; background: var(--paper); color: var(--ink); font: 19px "Zilla Slab", serif; }
+input::placeholder { color: #7c89aa; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.field button { padding: 0 24px; border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: #fff; font-weight: 600; }
+.field button:hover { background: var(--red); border-color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.examples { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 17px; color: var(--soft); }
+.examples button { padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.examples button:hover { color: var(--red); }
+
+/* The forged letter. The striped edge is that of an airmail envelope. */
+.letter { position: relative; margin: 48px 0 34px; padding: 10px; background: repeating-linear-gradient(135deg, var(--red) 0 16px, var(--paper) 16px 28px, #2b4a9b 28px 44px, var(--paper) 44px 56px); }
+.lines { padding: 30px 32px 26px; min-height: 226px; background: var(--paper); }
+.lines p { padding: 7px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.lines span { display: inline-block; width: 66px; color: var(--soft); }
+.lines b { font-weight: 600; }
+.lines .note { padding-top: 14px; border: 0; font-size: 16px; color: var(--soft); max-width: 46ch; }
+.stamp { position: absolute; right: 34px; bottom: 26px; padding: 9px 20px 7px; border: 5px double currentColor; font-size: clamp(27px, 5.4vw, 44px); line-height: 1; font-weight: 700; transform: rotate(-9deg); background: #ffffffd9; }
+.stamp.fresh { animation: strike .28s cubic-bezier(.2, .9, .3, 1); }
+@keyframes strike { from { transform: rotate(-3deg) scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stamp.fresh { animation: none; } }
+.delivered { color: var(--red); }
+.spam { color: var(--amber); }
+.refused { color: var(--green); }
+.unknown, .missing { color: var(--soft); }
+.lead { max-width: 62ch; }
+.quiet { margin-top: 8px; max-width: 66ch; font-size: 17px; color: var(--soft); }
+
+section { margin-top: 48px; }
+#advice ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+#advice li { position: relative; padding: 18px 0 20px 44px; border-top: 2px solid var(--ink); counter-increment: step; }
+#advice li::before { content: counter(step); position: absolute; left: 4px; top: 16px; font-size: 24px; font-weight: 700; line-height: 1.2; }
+#advice li p { margin-top: 4px; max-width: 64ch; }
+code, pre { font: 15px/1.5 var(--mono); overflow-wrap: anywhere; }
+pre { margin: 10px 0 0; padding: 12px 14px; background: var(--ink); color: #fff; white-space: pre-wrap; }
+
+.record { padding: 16px 0; border-top: 1px solid var(--soft); }
+.record > code { display: block; margin-top: 6px; }
+.record p { margin-top: 6px; font-size: 17px; color: var(--soft); max-width: 68ch; }
+.tree, .tree ul { margin: 8px 0 0; padding-left: 18px; list-style: none; border-left: 2px solid var(--rule); }
+.tree li { margin-top: 8px; }
+.tree b { font-weight: 600; }
+.tree code { display: block; color: var(--soft); }
+.bad { color: var(--red); }
+#answer { margin-top: 14px; min-height: 28px; max-width: 64ch; }
+footer { margin-top: 60px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 16px; color: var(--soft); }
+
+@media (max-width: 560px) {
+  body { padding: 18px 16px 44px; font-size: 18px; }
+  .lines { padding: 20px 16px 78px; }
+  .stamp { right: 22px; bottom: 24px; }
+  .field button { padding: 0 16px; }
+  #advice li { padding-left: 34px; }
+}

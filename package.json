@@ -1,0 +1,10 @@
+{
+  "name": "mailseal",
+  "version": "0.1.0",
+  "description": "Can a stranger send mail in the name of your domain? Reads SPF, DKIM and DMARC and says so. Runs in the browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
