@@ -35,7 +35,7 @@ SPF is a small language with macros, limits and many corner cases. The standard 
 by walking up the names and not with a list of suffixes, and `t=y` took the place of `pct`.
 
 ```bash
-npm test                                     # 230 tests, no installation needed
+npm test                                     # 231 tests, no installation needed
 pip install playwright && playwright install chromium
 python scripts/page_check.py                 # the page in a browser, with hostile DNS answers
 ```

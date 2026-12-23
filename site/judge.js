@@ -80,7 +80,9 @@ function advice({ domain, spf, dmarc, keys, receives, noAnswer }) {
     if (key.testing) steps.push({ id: "dkim-testing", ...key });
   }
   if (!live.length && receives) steps.push({ id: "dkim-unseen" });
-  return steps;
+  // Tags without a meaning harm nobody: last.
+  const old = (step) => Number(step.id === "dmarc-old-tag");
+  return steps.sort((a, b) => old(a) - old(b));
 }
 
 function findBroken(node) {

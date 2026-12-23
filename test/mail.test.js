@@ -110,6 +110,7 @@ const cases = [
   ["SPF alone does not protect the visible sender", { spf: "v=spf1 -all" }, "delivered", ["dmarc-missing", "dkim-unseen"]],
   ["only watching", { spf: "v=spf1 -all", dmarc: "v=DMARC1; p=none; rua=mailto:d@a.example" }, "delivered", ["dmarc-none", "dkim-unseen"]],
   ["to the spam folder", { spf: "v=spf1 -all", dmarc: "v=DMARC1; p=quarantine; rua=mailto:d@a.example" }, "spam", ["dmarc-quarantine", "dkim-unseen"]],
+  ["old tags come last", { spf: "v=spf1 -all", dmarc: "v=DMARC1; p=quarantine; pct=100; rua=mailto:d@a.example" }, "spam", ["dmarc-quarantine", "dkim-unseen", "dmarc-old-tag"]],
   ["refused", { spf: "v=spf1 -all", dmarc: "v=DMARC1; p=reject; rua=mailto:d@a.example" }, "refused", ["dkim-unseen"]],
   ["+all opens even p=reject", { spf: "v=spf1 +all", dmarc: "v=DMARC1; p=reject; rua=mailto:d@a.example" }, "delivered", ["spf-open", "dkim-unseen"]],
   ["a test is a test", { spf: "v=spf1 -all", dmarc: "v=DMARC1; p=reject; t=y; rua=mailto:d@a.example" }, "spam", ["dmarc-testing", "dkim-unseen"]],
