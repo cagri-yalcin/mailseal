@@ -16,7 +16,6 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { overflow-x: clip; }
 body { margin: 0 auto; max-width: 860px; padding: 26px 26px 60px; background: var(--desk); color: var(--ink); font: 19px/1.45 "Zilla Slab", Rockwell, Georgia, serif; }
 p { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -45,7 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lines span { display: inline-block; width: 66px; color: var(--soft); }
 .lines b { font-weight: 600; }
 .lines .note { padding-top: 14px; border: 0; font-size: 16px; color: var(--soft); max-width: 46ch; }
-.stamp { position: absolute; right: 34px; bottom: 26px; padding: 9px 20px 7px; border: 5px double currentColor; font-size: clamp(27px, 5.4vw, 44px); line-height: 1; font-weight: 700; transform: rotate(-9deg); background: #ffffffd9; }
+.stamp { position: absolute; right: 34px; bottom: 26px; padding: 9px 20px 7px; border: 5px double currentColor; font-size: clamp(27px, 5.4vw, 44px); line-height: 1; font-weight: 700; transform: rotate(-9deg); transform-origin: right bottom; background: #ffffffd9; }
 .stamp.fresh { animation: strike .28s cubic-bezier(.2, .9, .3, 1); }
 @keyframes strike { from { transform: rotate(-3deg) scale(1.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .stamp.fresh { animation: none; } }
